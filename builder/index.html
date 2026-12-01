@@ -29,18 +29,13 @@ a{color:inherit}
 .home p.lead{margin:-26px 0 0;color:var(--sub);text-align:center;opacity:0;animation:up .6s .2s forwards}
 .cats{display:grid;grid-template-columns:repeat(4,auto);gap:clamp(20px,4vw,48px)}
 .cats.two{grid-template-columns:repeat(2,auto)}
-.cat{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:22px;isolation:isolate;padding:0;opacity:0;transform:translateY(12px);animation:up .6s forwards}
+.cat{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0;opacity:0;transform:translateY(12px);animation:up .6s forwards}
 .cat:nth-child(1){animation-delay:.25s}.cat:nth-child(2){animation-delay:.33s}.cat:nth-child(3){animation-delay:.41s}.cat:nth-child(4){animation-delay:.49s}
-.ring{position:relative;width:clamp(150px,17vw,230px);height:clamp(130px,14vw,190px);display:flex;align-items:flex-end;justify-content:center;transition:transform .35s cubic-bezier(.2,.8,.2,1.2)}
-.ring::after{content:"";position:absolute;left:14%;right:14%;bottom:-6px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,30,10,.18),transparent);transition:transform .35s,opacity .35s;z-index:-1}
-.ring.duo img.b{position:absolute;right:2%;bottom:0;width:30%;max-height:42%}
-.ring img{max-width:100%;max-height:100%;object-fit:contain;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.08))}
-.ring.duo img.a{max-width:88%;margin-right:14%}
-.cat:hover .ring,.cat:focus-visible .ring{transform:translateY(-10px) scale(1.04)}
-.cat:hover .ring::after{transform:translateY(10px) scale(.82);opacity:.6}
+.ring{position:relative;width:clamp(170px,18vw,240px);aspect-ratio:4/3;display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,.8,.2,1.2)}
+.ring img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 12px 16px rgba(0,0,0,.10))}
+.cat:hover .ring,.cat:focus-visible .ring{transform:translateY(-8px) scale(1.04)}
 .cat b{position:relative}.cat b::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;border-radius:2px;background:var(--lime);transform:scaleX(0);transition:transform .25s}
 .cat:hover b::after,.cat:focus-visible b::after{transform:scaleX(1)}
-
 .cat b{font-size:17px;font-weight:700}
 .cat small{font-size:12.5px;color:var(--mute);margin-top:-10px}
 .textlink{color:var(--sub);font-size:14px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--line);opacity:0;animation:up .6s .6s forwards}
@@ -181,10 +176,10 @@ a{color:inherit}
   <h1>어떤 제품을 찾고 계신가요?</h1>
   <p class="lead">제품을 눌러 직접 분해해 보고, 부품마다 필요한 만큼만 골라보세요.</p>
   <div class="cats">
-    <button class="cat" data-go="pc"><div class="ring"><img src="media/cut_pc.png" alt=""></div><b>조립 PC</b></button>
-    <button class="cat" data-go="laptop"><div class="ring"><img src="media/cut_laptop.png" alt=""></div><b>노트북</b></button>
-    <button class="cat" data-go="monitor"><div class="ring"><img src="media/cut_monitor.png" alt=""></div><b>모니터</b></button>
-    <button class="cat" data-go="periph"><div class="ring duo"><img class="a" src="media/cut_keyboard.png" alt=""><img class="b" src="media/cut_mouse.png" alt=""></div><b>주변기기</b><small>키보드 · 마우스</small></button>
+    <button class="cat" data-go="pc"><div class="ring"><img src="media/nk_pc.png" alt=""></div><b>조립 PC</b></button>
+    <button class="cat" data-go="laptop"><div class="ring"><img src="media/nk_laptop.png" alt=""></div><b>노트북</b></button>
+    <button class="cat" data-go="monitor"><div class="ring"><img src="media/nk_monitor.png" alt=""></div><b>모니터</b></button>
+    <button class="cat" data-go="periph"><div class="ring"><img src="media/nk_periph.png" alt=""></div><b>주변기기</b><small>키보드 · 마우스</small></button>
   </div>
   <a class="textlink" href="explore.html?cat=all">구성 없이 전체 제품 보기</a>
 </section>
@@ -194,8 +189,8 @@ a{color:inherit}
   <h1>어떤 주변기기를 구성할까요?</h1>
   <p class="lead">키보드와 마우스는 따로 분해해서 골라볼 수 있어요.</p>
   <div class="cats two">
-    <button class="cat" data-go="keyboard"><div class="ring"><img src="media/cut_keyboard.png" alt=""></div><b>키보드</b></button>
-    <button class="cat" data-go="mouse"><div class="ring"><img src="media/cut_mouse.png" alt=""></div><b>마우스</b></button>
+    <button class="cat" data-go="keyboard"><div class="ring"><img src="media/nk_keyboard.png" alt=""></div><b>키보드</b></button>
+    <button class="cat" data-go="mouse"><div class="ring"><img src="media/nk_mouse.png" alt=""></div><b>마우스</b></button>
   </div>
 </section>
 
