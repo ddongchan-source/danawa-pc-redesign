@@ -25,7 +25,7 @@
 .item dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px;font-size:14px}
 .item dt{color:var(--mute)}.item dd{margin:0;font-weight:600}
 .item .ft{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:12px}
-.item .via{font-size:14px;color:var(--sub)}
+.item .via{font-size:14px;color:var(--sub);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .item .via b{color:var(--ink)}
 .item .via .pr{font-size:17px;font-weight:800;color:var(--ink);margin-left:6px}
 .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -107,7 +107,7 @@ function render(){
           <h2><a href="product.html?id=${p.id}">${p.name}</a></h2>
           <dl>${keySpecs(p).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
           <div class="ft">
-            <span class="via"><b>${s.name}</b> · ${D.arrive(s.days)}<span class="pr">${won(s.price*it.qty+s.fee)}원</span></span>
+            <span class="via">${D.sellerMark(s,"s")} <b>${s.name}</b> · ${D.arrive(s.days)}<span class="pr">${won(s.price*it.qty+s.fee)}원</span></span>
             <span class="qty"><button data-q="-1" data-id="${it.id}" aria-label="수량 빼기">−</button><span>${it.qty}</span><button data-q="1" data-id="${it.id}" aria-label="수량 더하기">+</button></span>
           </div>
         </div>
@@ -127,7 +127,7 @@ function render(){
 function opts(){
   const it=cart.find(x=>x.id===act)||cart[0];const p=D.byId(it.id),L=D.sellers(p),K=D.picks(p);
   return L.map(s=>`<button class="so" role="radio" aria-checked="${s.sid===sellerOf(it).sid}" data-sid="${s.sid}">
-    <span class="rd"></span><b>${s.name}</b><span class="pr">${won(s.total)}원</span>
+    <span class="rd"></span><b class="sname">${D.sellerMark(s,"s")}${s.name}</b><span class="pr">${won(s.total)}원</span>
     <span class="meta">${s===K.best?`<span class="badge b-best">AI 추천</span>`:""}${s===K.low?`<span class="badge b-low">최저가</span>`:""}${s===K.fast?`<span class="badge b-fast">가장 빠름</span>`:""}${s===K.trust?`<span class="badge b-trust">신뢰도 1위</span>`:""}<span>${D.arrive(s.days)}</span><span>구매 ${won(s.buyers)}명</span><span>★ ${s.rating}</span></span>
   </button>`).join("");
 }

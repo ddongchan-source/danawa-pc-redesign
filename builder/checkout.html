@@ -122,7 +122,7 @@ function render(){
 
       <section class="box"><h2>주문 상품 <small>${items.length}개 상품 · 마지막으로 확인해주세요</small></h2>
         <div class="ol">${items.map(x=>`<div class="or"><div class="thumbimg">${D.thumb(x.p)}</div>
-          <div><b>${x.p.name}</b><small>${x.s.name} · ${D.arrive(x.s.days)} · 수량 ${x.it.qty}개</small></div>
+          <div><b>${x.p.name}</b><small style="display:flex;align-items:center;gap:6px;margin-top:4px">${D.sellerMark(x.s,"s")}${x.s.name} · ${D.arrive(x.s.days)} · 수량 ${x.it.qty}개</small></div>
           <div class="pr">${won(x.s.price*x.it.qty+x.s.fee)}원<small>${x.s.fee?"배송비 "+won(x.s.fee)+"원 포함":"무료배송"}</small></div></div>`).join("")}</div>
       </section>
 

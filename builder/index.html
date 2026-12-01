@@ -29,12 +29,18 @@ a{color:inherit}
 .home p.lead{margin:-26px 0 0;color:var(--sub);text-align:center;opacity:0;animation:up .6s .2s forwards}
 .cats{display:grid;grid-template-columns:repeat(4,auto);gap:clamp(20px,4vw,48px)}
 .cats.two{grid-template-columns:repeat(2,auto)}
-.cat{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0;opacity:0;transform:translateY(12px);animation:up .6s forwards}
+.cat{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:22px;isolation:isolate;padding:0;opacity:0;transform:translateY(12px);animation:up .6s forwards}
 .cat:nth-child(1){animation-delay:.25s}.cat:nth-child(2){animation-delay:.33s}.cat:nth-child(3){animation-delay:.41s}.cat:nth-child(4){animation-delay:.49s}
-.ring{width:clamp(116px,13.5vw,164px);aspect-ratio:1;border-radius:50%;background:var(--field);overflow:hidden;display:grid;place-items:center;transition:transform .25s cubic-bezier(.2,.8,.2,1.2),box-shadow .2s}
-.ring img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform .35s}
-.cat:hover .ring,.cat:focus-visible .ring{transform:scale(1.07);box-shadow:0 0 0 3px var(--lime),0 10px 26px rgba(70,120,20,.18)}
-.cat:hover .ring img{transform:scale(1.12)}
+.ring{position:relative;width:clamp(150px,17vw,230px);height:clamp(130px,14vw,190px);display:flex;align-items:flex-end;justify-content:center;transition:transform .35s cubic-bezier(.2,.8,.2,1.2)}
+.ring::after{content:"";position:absolute;left:14%;right:14%;bottom:-6px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,30,10,.18),transparent);transition:transform .35s,opacity .35s;z-index:-1}
+.ring.duo img.b{position:absolute;right:2%;bottom:0;width:30%;max-height:42%}
+.ring img{max-width:100%;max-height:100%;object-fit:contain;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.08))}
+.ring.duo img.a{max-width:88%;margin-right:14%}
+.cat:hover .ring,.cat:focus-visible .ring{transform:translateY(-10px) scale(1.04)}
+.cat:hover .ring::after{transform:translateY(10px) scale(.82);opacity:.6}
+.cat b{position:relative}.cat b::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;border-radius:2px;background:var(--lime);transform:scaleX(0);transition:transform .25s}
+.cat:hover b::after,.cat:focus-visible b::after{transform:scaleX(1)}
+
 .cat b{font-size:17px;font-weight:700}
 .cat small{font-size:12.5px;color:var(--mute);margin-top:-10px}
 .textlink{color:var(--sub);font-size:14px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--line);opacity:0;animation:up .6s .6s forwards}
@@ -91,22 +97,42 @@ a{color:inherit}
 .ph p{margin:4px 0 0;color:var(--sub);font-size:14px}
 .prog{height:6px;background:var(--field);border-radius:6px;margin-top:14px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--lime);border-radius:6px;transition:width .35s}
-.steps{flex:1;overflow:auto;padding:4px 16px 16px}
-.step{border-bottom:1px solid var(--line)}
-.sh{width:100%;border:0;background:none;display:flex;align-items:center;gap:12px;padding:14px 8px;text-align:left;border-radius:12px}
-.sh:hover{background:var(--field)}
-.sh .no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--field);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--sub)}
-.step.ok .sh .no{background:var(--lime);color:#fff}
-.sh .nm{flex:1;font-weight:700}
-.sh .val{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48%}
-.step.ok .sh .val{color:var(--ink2);font-weight:700}
-.sb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1)}
-.step.open .sb{grid-template-rows:1fr}
-.sb>div{overflow:hidden}
-.q{margin:2px 8px 6px;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
-.why{margin:0 8px 12px;font-size:13.5px;color:var(--sub);background:var(--field);border-radius:10px;padding:8px 12px;line-height:1.5}
+.steps{flex:1;overflow:auto;overflow-x:hidden;padding:8px 22px 18px;display:grid;align-content:start}
+.pane{grid-area:1/1;min-width:0}
+.pane.in-r{animation:inR .36s .12s cubic-bezier(.2,.8,.2,1) both}
+.pane.in-l{animation:inL .36s .12s cubic-bezier(.2,.8,.2,1) both}
+.pane.out-l{animation:outL .16s cubic-bezier(.4,0,1,1) both;pointer-events:none}
+.pane.out-r{animation:outR .16s cubic-bezier(.4,0,1,1) both;pointer-events:none}
+.pane.fade{animation:fadeIn .3s ease both}
+@keyframes inR{from{opacity:0;transform:translateX(40px)}}
+@keyframes inL{from{opacity:0;transform:translateX(-40px)}}
+@keyframes outL{to{opacity:0;transform:translateX(-40px)}}
+@keyframes outR{to{opacity:0;transform:translateX(40px)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}}
+.pchip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink2);background:var(--tint);border-radius:999px;padding:4px 11px 4px 9px}
+.pchip i{width:7px;height:7px;border-radius:50%;background:var(--lime)}
+.pane .opts .opt{animation:fadeIn .4s .14s cubic-bezier(.2,.8,.2,1) both}
+.pane .opts .opt:nth-child(2){animation-delay:.18s}.pane .opts .opt:nth-child(3){animation-delay:.22s}.pane .opts .opt:nth-child(4){animation-delay:.26s}
+.phrow{display:flex;align-items:center;gap:8px;min-height:34px}
+.phrow .pback{border:0;background:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--sub);margin-left:-8px}
+.phrow .pback:hover{background:var(--field)}
+.phrow .pback[hidden]{display:none}
+.phrow h3{flex:1}
+.phrow .cnt{font-size:14px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.phrow .cnt b{color:var(--ink)}
+.dn h4{margin:14px 0 4px;font-size:22px;letter-spacing:-.02em}
+.dn p{margin:0 0 16px;color:var(--sub);font-size:14px}
+.dl{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.dl button{border:0;border-top:1px solid var(--line);background:#fff;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:13px 16px;text-align:left}
+.dl button:first-child{border-top:0}
+.dl button:hover{background:var(--field)}
+.dl .k{font-size:13.5px;color:var(--mute);white-space:nowrap}
+.dl .v{font-weight:700;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl .e{font-size:12.5px;color:var(--ink2);font-weight:700}
+.q{margin:14px 0 8px;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.38}
+.why{margin:0 0 14px;font-size:13.5px;color:var(--sub);background:var(--field);border-radius:10px;padding:8px 12px;line-height:1.5}
 .why b{color:var(--ink)}
-.opts{display:grid;gap:8px;padding:0 4px 18px}
+.opts{display:grid;gap:8px;padding:0 0 18px}
 .opt{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 16px;display:grid;grid-template-columns:1fr auto;gap:3px 12px;text-align:left;transition:border-color .15s,background .15s,transform .1s}
 .opt:hover{border-color:#bcd3a6}
 .opt:active{transform:scale(.99)}
@@ -155,10 +181,10 @@ a{color:inherit}
   <h1>어떤 제품을 찾고 계신가요?</h1>
   <p class="lead">제품을 눌러 직접 분해해 보고, 부품마다 필요한 만큼만 골라보세요.</p>
   <div class="cats">
-    <button class="cat" data-go="pc"><div class="ring"><img src="media/thumb_pc.jpg" alt=""></div><b>조립 PC</b></button>
-    <button class="cat" data-go="laptop"><div class="ring"><img src="media/thumb_laptop.jpg" alt=""></div><b>노트북</b></button>
-    <button class="cat" data-go="monitor"><div class="ring"><img src="media/thumb_monitor.jpg" alt=""></div><b>모니터</b></button>
-    <button class="cat" data-go="periph"><div class="ring"><img src="media/thumb_keyboard.jpg" alt=""></div><b>주변기기</b><small>키보드 · 마우스</small></button>
+    <button class="cat" data-go="pc"><div class="ring"><img src="media/cut_pc.png" alt=""></div><b>조립 PC</b></button>
+    <button class="cat" data-go="laptop"><div class="ring"><img src="media/cut_laptop.png" alt=""></div><b>노트북</b></button>
+    <button class="cat" data-go="monitor"><div class="ring"><img src="media/cut_monitor.png" alt=""></div><b>모니터</b></button>
+    <button class="cat" data-go="periph"><div class="ring duo"><img class="a" src="media/cut_keyboard.png" alt=""><img class="b" src="media/cut_mouse.png" alt=""></div><b>주변기기</b><small>키보드 · 마우스</small></button>
   </div>
   <a class="textlink" href="explore.html?cat=all">구성 없이 전체 제품 보기</a>
 </section>
@@ -168,8 +194,8 @@ a{color:inherit}
   <h1>어떤 주변기기를 구성할까요?</h1>
   <p class="lead">키보드와 마우스는 따로 분해해서 골라볼 수 있어요.</p>
   <div class="cats two">
-    <button class="cat" data-go="keyboard"><div class="ring"><img src="media/thumb_keyboard.jpg" alt=""></div><b>키보드</b></button>
-    <button class="cat" data-go="mouse"><div class="ring"><img src="media/thumb_mouse.jpg" alt=""></div><b>마우스</b></button>
+    <button class="cat" data-go="keyboard"><div class="ring"><img src="media/cut_keyboard.png" alt=""></div><b>키보드</b></button>
+    <button class="cat" data-go="mouse"><div class="ring"><img src="media/cut_mouse.png" alt=""></div><b>마우스</b></button>
   </div>
 </section>
 
@@ -194,8 +220,8 @@ a{color:inherit}
     </div>
     <aside class="panel" aria-label="구성 선택">
       <div class="ph">
-        <h3 id="ptitle">내 구성</h3>
-        <p>부품을 누르거나 아래에서 차례대로 골라주세요.</p>
+        <div class="phrow"><button class="pback" id="pback" aria-label="이전 질문" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 5-7 7 7 7"/></svg></button><h3 id="ptitle">내 구성</h3><span class="cnt" id="cnt"></span></div>
+        <p id="psub">하나씩 골라주세요. 부품을 눌러도 그 질문으로 바로 가요.</p>
         <div class="prog"><i id="prog"></i></div>
       </div>
       <div class="steps" id="steps"></div>
@@ -441,7 +467,7 @@ $("back-btn").addEventListener("click",()=>{try{vid.pause()}catch(e){}show(CFG&&
 
 function openBuilder(k){
   K=k;CFG=C[k];PM=Object.fromEntries(CFG.parts.map(p=>[p.id,p]));
-  sel={};open=CFG.steps[0].id;hover=null;total=CFG.base;
+  sel={};cur=0;busy=false;open=CFG.steps[0].id;hover=null;total=CFG.base;
   const m=MEDIA(k);
   stage.style.setProperty("--ar",CFG.ar);
   $("btitle").textContent=CFG.name+" 구성하기";
@@ -529,34 +555,57 @@ function resetStage(){
 }
 $("again").addEventListener("click",resetStage);
 
-/* ---------- configurator ---------- */
-function renderSteps(){
-  const S=CFG.steps;
-  $("steps").innerHTML=S.map((s,i)=>{
-    const o=sel[s.id]!=null?s.o[sel[s.id]]:null;
-    return `<section class="step ${o?"ok":""} ${open===s.id?"open":""}" data-s="${s.id}">
-      <button class="sh" data-h="${s.id}" aria-expanded="${open===s.id}"><span class="no">${o?"✓":i+1}</span><span class="nm">${PM[s.id].name}</span><span class="val">${o?o.short:"선택 전"}</span></button>
-      <div class="sb"><div><p class="q">${s.q}</p>${s.why?`<p class="why">${s.why}</p>`:""}<div class="opts">${s.o.map((x,j)=>`<button class="opt" data-s="${s.id}" data-j="${j}" aria-pressed="${sel[s.id]===j}"><span class="t"><b>${x.t}</b>${x.term?`<i class="term">${x.term}</i>`:""}</span>${x.d?`<span class="d">${x.d}</span>`:""}<em>${x.p?"+"+won(x.p)+"원":"기본 포함"}</em></button>`).join("")}</div></div></div>
-    </section>`}).join("");
-  const n=Object.keys(sel).length;
-  $("prog").style.width=(n/S.length*100)+"%";
+/* ---------- configurator: 토스식 한 화면 한 질문 ---------- */
+let cur=0,busy=false;
+const optHTML=(s,x,j)=>`<button class="opt" data-s="${s.id}" data-j="${j}" aria-pressed="${sel[s.id]===j}"><span class="t"><b>${x.t}</b>${x.term?`<i class="term">${x.term}</i>`:""}</span>${x.d?`<span class="d">${x.d}</span>`:""}<em>${x.p?"+"+won(x.p)+"원":"기본 포함"}</em></button>`;
+function paneHTML(i){
+  if(i<0){
+    return `<div class="dn"><span class="pchip"><i></i>구성 완료</span><h4>${CFG.name} 구성이 끝났어요</h4><p>바꾸고 싶은 항목을 누르면 그 질문으로 돌아가요.</p>
+      <div class="dl">${CFG.steps.map((s,k)=>{const o=s.o[sel[s.id]];return `<button data-jump="${k}"><span class="k">${PM[s.id].name}</span><span class="v">${o.short}</span><span class="e">변경</span></button>`}).join("")}</div></div>`;
+  }
+  const s=CFG.steps[i];
+  return `<span class="pchip"><i></i>${PM[s.id].name}</span><p class="q">${s.q}</p>${s.why?`<p class="why">${s.why}</p>`:""}<div class="opts">${s.o.map((x,j)=>optHTML(s,x,j)).join("")}</div>`;
+}
+function chrome(){
+  const S=CFG.steps,n=Object.keys(sel).length;
+  $("prog").style.width=(cur<0?100:Math.max(n,cur)/S.length*100)+"%";
+  $("cnt").innerHTML=cur<0?`<b>${S.length}</b> / ${S.length}`:`<b>${cur+1}</b> / ${S.length}`;
+  $("pback").hidden=cur===0;
   $("go").disabled=n<S.length;
   $("go").textContent=n<S.length?`${S.length-n}개 더 골라주세요`:"조건에 맞는 제품 보기";
+  open=cur<0?null:S[cur].id;
+  paintStage();
 }
-function openStep(id,scroll){
-  open=open===id&&!scroll?null:id;
-  renderSteps();paintStage();
-  if(scroll&&open){const el=document.querySelector(`.step[data-s="${id}"]`);if(el)el.scrollIntoView({block:"nearest",behavior:"smooth"})}
+function renderSteps(){ // 애니메이션 없이 현재 질문 그리기
+  const box=$("steps");box.innerHTML=`<div class="pane fade">${paneHTML(cur)}</div>`;chrome();
 }
+function goTo(i,dir){
+  if(i===cur)return;
+  const box=$("steps"),old=box.querySelector(".pane:not(.out-l):not(.out-r)");
+  const nw=document.createElement("div");nw.className="pane "+(dir>0?"in-r":"in-l");nw.innerHTML=paneHTML(i);
+  if(old){old.classList.add(dir>0?"out-l":"out-r");setTimeout(()=>old.remove(),170)}
+  box.appendChild(nw);box.scrollTop=0;
+  cur=i;chrome();
+}
+function nextIndex(from){
+  const S=CFG.steps;
+  for(let k=from+1;k<S.length;k++)if(sel[S[k].id]==null)return k;
+  for(let k=0;k<=from;k++)if(sel[S[k].id]==null)return k;
+  return -1;
+}
+function openStep(id){const i=CFG.steps.findIndex(s=>s.id===id);if(i<0)return;goTo(i,cur<0||i<cur?-1:1)}
 $("steps").addEventListener("click",e=>{
-  const h=e.target.closest("[data-h]");if(h){openStep(h.dataset.h,false);return}
-  const o=e.target.closest(".opt");if(!o)return;
-  sel[o.dataset.s]=+o.dataset.j;
+  const jp=e.target.closest("[data-jump]");if(jp){goTo(+jp.dataset.jump,-1);return}
+  const o=e.target.closest(".opt");if(!o||busy)return;
+  const sid=o.dataset.s,j=+o.dataset.j;
+  sel[sid]=j;
+  o.parentElement.querySelectorAll(".opt").forEach(b=>b.setAttribute("aria-pressed",b===o));
   setTotal(CFG.base+CFG.steps.reduce((a,s)=>a+(sel[s.id]!=null?s.o[sel[s.id]].p:0),0));
-  const next=CFG.steps.find(s=>sel[s.id]==null);
-  renderSteps();paintStage();
-  setTimeout(()=>{open=next?next.id:null;renderSteps();paintStage();if(next){const el=document.querySelector(`.step[data-s="${next.id}"]`);if(el)el.scrollIntoView({block:"nearest",behavior:"smooth"})}},260);
+  paintStage();
+  busy=true;
+  setTimeout(()=>{busy=false;const i=CFG.steps.findIndex(s=>s.id===sid);goTo(nextIndex(i),1)},280);
 });
+$("pback").addEventListener("click",()=>{if(cur<0)goTo(CFG.steps.length-1,-1);else if(cur>0)goTo(cur-1,-1)});
 
 /* ---------- rolling price (토스식) ---------- */
 const roll=$("roll");

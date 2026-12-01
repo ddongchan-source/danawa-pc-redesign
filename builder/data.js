@@ -41,18 +41,20 @@ const BASEP=[
 ];
 
 /* ---------- 구성 조합별 매물 생성 ---------- */
+const BASE_BR={pc1:"한성",pc2:"한성",pc3:"ASUS",pc4:"ASUS",pc5:"한성",pc6:"ASUS",lt1:"LG",lt2:"삼성",lt3:"한성",lt4:"ASUS",lt5:"ASUS",lt6:"한성",m1:"LG",m7:"한성",m2:"LG",m6:"ASUS",m3:"삼성",m4:"BenQ",m5:"LG",k1:"한성",k3:"로지텍",k2:"로지텍",k4:"로지텍",ms1:"로지텍",ms4:"로지텍",ms3:"로지텍",ms5:"로지텍",ms2:"로지텍",g1:"ASUS",g2:"ASUS",g3:"ASUS",s1:"삼성",s2:"삼성"};
+BASEP.forEach(p=>{const b=BASE_BR[p.id];if(b){p.brand=b;if(!p.name.startsWith(b))p.name=b+" "+p.name}});
 const P=BASEP.slice();
 const man=w=>Math.round(w/1000)/10;            // 원 → 만원 (소수 1자리)
 const pick=(arr,i)=>arr[i%arr.length];
 // 조립 PC: CPU 4 × 그래픽 4
 const PC_CPU=[["라이젠5 8600G","AMD 라이젠5 8600G (6코어)",0,26,"office"],["라이젠7 9800X3D","AMD 라이젠7 9800X3D (8코어)",420000,72,"game"],["코어 울트라7 265K","인텔 코어 울트라7 265K (20코어)",300000,66,"video"],["라이젠9 9950X3D","AMD 라이젠9 9950X3D (16코어)",700000,84,"3d"]];
 const PC_GPU=[["내장 그래픽","내장 Radeon 그래픽",0,18],["RTX 5060","RTX 5060 8GB",450000,55],["RTX 5070","RTX 5070 12GB",850000,74],["RTX 5080","RTX 5080 16GB",1600000,91]];
-const PC_NAME=["스탠다드","크리에이터","프로","하이퍼"];
+const PC_NAME=["스탠다드","크리에이터","프로","하이퍼"],PC_BR=["한성","ASUS"];
 PC_CPU.forEach((c,i)=>PC_GPU.forEach((g,j)=>{
   const w=590000+c[2]+g[2];const perf=Math.min(99,Math.max(c[3],g[3])+Math.round(Math.min(c[3],g[3])*0.08));
   const uses=[];if(g[2]>0||c[4]==="game")uses.push("게이밍");if(c[4]==="video"||c[4]==="3d")uses.push(c[4]==="video"?"영상 작업":"3D 렌더링");if(c[4]==="office"&&!g[2])uses.push("사무용","학업용");if(!uses.length)uses.push("사무용");
   const ram=perf>70?"DDR5 32GB":"DDR5 16GB";
-  P.push({id:`gpc${i}${j}`,cat:"pc",gen:1,name:`${c[0]} + ${g[0]} ${PC_NAME[j]} PC`,price:man(w),perf,cpu:c[0],gpu:g[0],
+  const br=PC_BR[(i+j)%2];P.push({id:`gpc${i}${j}`,cat:"pc",gen:1,brand:br,name:`${br} ${c[0]} + ${g[0]} ${PC_NAME[j]} PC`,price:man(w),perf,cpu:c[0],gpu:g[0],
     sum:g[2]?`${g[0]} 탑재 ${uses[0]} PC`:`${c[0]} 기반 ${uses[0]} PC`,desc:g[2]?`${["FHD","FHD","QHD","4K"][j]} 화면에서 게임이 부드러워요`:"그래픽카드 없이 CPU 내장 그래픽으로 화면을 출력해요",
     uses,key:`${g[0]} · ${ram.replace("DDR5 ","")} · SSD ${perf>70?"1TB":"500GB"}`,
     sp:{CPU:c[1],그래픽:g[1],메모리:ram,저장장치:`NVMe SSD ${perf>70?"1TB":"500GB"}`,파워:j>=2?"850W 80+ 골드":"600W 80+ 브론즈"}});
@@ -60,9 +62,10 @@ PC_CPU.forEach((c,i)=>PC_GPU.forEach((g,j)=>{
 // 노트북: 성능 4 × 화면 4
 const LT_B=[["코어 울트라5","내장 그래픽",0,30,"office","사무용"],["라이젠 AI 7","RTX 5050",420000,58,"video","영상 작업"],["코어 울트라7","RTX 5060",650000,62,"game","게이밍"],["코어 울트라9","RTX 5070 Ti",1250000,78,"game","게이밍"]];
 const LT_D=[[15.6,"FHD",144,0,"15.6인치 FHD 144Hz",2.0],[16,"QHD",165,190000,"16인치 QHD+ 165Hz",2.2],[16,"QHD",240,450000,"16인치 QHD+ OLED 240Hz",2.1],[18,"QHD",240,620000,"18인치 QHD+ 240Hz",3.0]];
+const LT_BR=["LG","삼성","ASUS","한성"];
 LT_B.forEach((b,i)=>LT_D.forEach((d,j)=>{
-  const w=890000+b[2]+d[3];
-  P.push({id:`glt${i}${j}`,cat:"laptop",gen:1,name:`${d[0]}인치 ${b[5]} 노트북 (${b[1]==="내장 그래픽"?b[0]:b[1]})`,price:man(w),perf:b[3],inch:Math.round(d[0]),res:d[1],hz:d[2],cpu:b[0],gpu:b[1],
+  const w=890000+b[2]+d[3];const br=i===0?pick(["LG","삼성"],j):pick(["ASUS","한성","ASUS","삼성"],i+j);
+  P.push({id:`glt${i}${j}`,cat:"laptop",gen:1,brand:br,name:`${br} ${d[0]}인치 ${b[5]} 노트북 (${b[1]==="내장 그래픽"?b[0]:b[1]})`,price:man(w),perf:b[3],inch:Math.round(d[0]),res:d[1],hz:d[2],cpu:b[0],gpu:b[1],
     sum:`${d[4]} ${b[5]} 노트북`,desc:i===0?"가볍게 들고 다니며 쓰기 좋아요":`${b[1]}로 ${b[5]==="영상 작업"?"편집 프로그램이 끊기지 않아요":"인기 게임을 높은 옵션으로 즐겨요"}`,
     uses:i===0?["사무용","학업용"]:i===1?["영상 작업","디자인"]:["게이밍","영상 작업"],key:`${b[1]} · ${d[4].replace(/^\S+ /,"")} · ${d[5]}kg`,
     sp:{CPU:b[0],그래픽:b[1],메모리:i>=2?"DDR5 32GB":"16GB",저장장치:"SSD 1TB",화면:d[4],무게:`${d[5]}kg`}});
@@ -70,12 +73,12 @@ LT_B.forEach((b,i)=>LT_D.forEach((d,j)=>{
 // 모니터: 크기 3 × 화질 4 × 패널 3 × 끊김방지 3
 const MO_S=[[24,0],[27,80000],[32,220000]],MO_R=[["FHD",100,0,"FHD 1920×1080"],["QHD",180,110000,"QHD 2560×1440"],["QHD",240,260000,"QHD 2560×1440"],["4K",144,330000,"4K 3840×2160"]];
 const MO_P=[["IPS",40000],["VA",0],["OLED",450000]],MO_Y=[["",0,"없음"],["compat",20000,"G-SYNC 호환"],["module",150000,"G-SYNC 정품 모듈"]];
-const MO_BR=["루미뷰","픽셀원","에이스뷰"];
+const MO_BR=["LG","삼성","BenQ","ASUS","한성"];
 MO_S.forEach(([sz,sp_],a)=>MO_R.forEach((r,b)=>MO_P.forEach((pn,c)=>MO_Y.forEach((y,d)=>{
   const w=150000+sp_+r[2]+pn[1]+y[1];
   const perf=Math.min(98,Math.round(18+(r[1]-100)*0.22+(r[0]==="4K"?22:r[0]==="QHD"?10:0)+(pn[0]==="OLED"?14:pn[0]==="IPS"?4:0)+(y[0]==="module"?4:0)));
   const game=r[1]>=165||y[0];
-  P.push({id:`gmo${a}${b}${c}${d}`,cat:"monitor",gen:1,name:`${pick(MO_BR,a+b+c+d)} ${sz}인치 ${r[0]} ${pn[0]} ${r[1]}Hz${y[0]?(y[0]==="module"?" G-SYNC":" 게이밍"):""} 모니터`,price:man(w),perf,inch:sz,res:r[0],hz:r[1],panel:pn[0],sync:y[0],
+  const br=pick(MO_BR,a*7+b*3+c*2+d);P.push({id:`gmo${a}${b}${c}${d}`,cat:"monitor",gen:1,brand:br,name:`${br} ${sz}인치 ${r[0]} ${pn[0]} ${r[1]}Hz${y[0]?(y[0]==="module"?" G-SYNC":" 게이밍"):""} 모니터`,price:man(w),perf,inch:sz,res:r[0],hz:r[1],panel:pn[0],sync:y[0],
     sum:game?`${r[1]}Hz ${pn[0]} 게이밍 모니터`:`${sz}인치 ${pn[0]} 모니터`,
     desc:pn[0]==="IPS"?"어느 각도에서 봐도 색이 같아요":pn[0]==="OLED"?"검은색이 완벽하고 반응이 아주 빨라요":"검은색이 진해서 영상 보기 좋아요",
     uses:game?["게이밍","영상 감상"]:r[0]==="4K"?["영상 작업","디자인"]:["사무용","학업용"],key:`${sz}인치 · ${r[0]} · ${r[1]}Hz · ${pn[0]}`,
@@ -86,7 +89,7 @@ const KB_SW=[["적축","리니어 (부드럽게 쑥)",0],["갈축","택타일 (�
 const KB_C=[["유선",0,0,1000],["무선 3모드",30000,1,1000],["유선 8K",40000,0,8000]],KB_L=[["텐키리스","텐키리스 87키",0],["풀배열","풀배열 104키",20000],["75%","75% 82키",10000]];
 KB_SW.forEach((s,i)=>KB_C.forEach((c,j)=>KB_L.forEach((l,k)=>{
   const w=49000+s[2]+c[1]+l[2];const game=i===3||c[3]>1000;
-  P.push({id:`gkb${i}${j}${k}`,cat:"periph",sub:"keyboard",gen:1,name:`${l[0]} ${c[0]} ${s[0]} 기계식 키보드`,price:man(w),perf:Math.min(95,30+(i===3?35:0)+(c[3]>1000?20:0)+(c[2]?8:0)+(k===1?4:0)),wl:c[2],poll:c[3],sw:s[0],
+  const br=(i+j+k)%2?"로지텍":"한성";P.push({id:`gkb${i}${j}${k}`,cat:"periph",sub:"keyboard",gen:1,brand:br,name:`${br} ${l[0]} ${c[0]} ${s[0]} 기계식 키보드`,price:man(w),perf:Math.min(95,30+(i===3?35:0)+(c[3]>1000?20:0)+(c[2]?8:0)+(k===1?4:0)),wl:c[2],poll:c[3],sw:s[0],
     sum:game?"게이밍 특화 키보드":c[2]?"선 없이 깔끔한 키보드":"기본에 충실한 키보드",desc:`${s[1].split(" (")[0]} 스위치라 ${s[1].match(/\((.+)\)/)[1]} 느낌이에요`,
     uses:game?["게이밍"]:["사무용","학업용"],key:`${l[1].split(" ")[1]||l[1]} · ${s[0]} · ${c[0]}`,
     sp:{배열:l[1],스위치:`${s[0]} · ${s[1]}`,연결:c[2]?"2.4GHz · 블루투스 · 유선":"USB-C 유선",폴링레이트:`${c[3].toLocaleString()}Hz`,키캡:"PBT"}});
@@ -96,7 +99,7 @@ const MS_S=[["기본형","대칭형 85g",0,85],["초경량","초경량 55g",4000
 const MS_P=[[125,"4,000DPI",0],[1000,"26,000DPI",20000],[4000,"32,000DPI",50000],[8000,"32,000DPI",70000]],MS_C=[["유선",0,0],["무선",30000,1],["무선+충전독",60000,1]];
 MS_S.forEach((s,i)=>MS_P.forEach((p,j)=>MS_C.forEach((c,k)=>{
   const w=29000+s[2]+p[2]+c[1];const game=i===1||p[0]>=1000;
-  P.push({id:`gms${i}${j}${k}`,cat:"periph",sub:"mouse",gen:1,name:`${s[0]} ${c[0]} ${p[0]>=1000?"게이밍 ":""}마우스 ${p[0]>=1000?(p[0]/1000)+"K":""}`.trim(),price:man(w),perf:Math.min(96,25+j*18+(i===1?10:0)+(c[2]?4:0)),wl:c[2],poll:p[0],weight:s[3],
+  P.push({id:`gms${i}${j}${k}`,cat:"periph",sub:"mouse",gen:1,brand:"로지텍",name:`로지텍 ${s[0]} ${c[0]} ${p[0]>=1000?"게이밍 ":""}마우스 ${p[0]>=1000?(p[0]/1000)+"K":""}`.trim(),price:man(w),perf:Math.min(96,25+j*18+(i===1?10:0)+(c[2]?4:0)),wl:c[2],poll:p[0],weight:s[3],
     sum:game?`${p[0].toLocaleString()}Hz ${c[2]?"무선":"유선"} 게이밍 마우스`:`${s[0]} ${c[2]?"무선":"유선"} 마우스`,desc:`1초에 ${p[0].toLocaleString()}번 위치를 알려줘요`,
     uses:game?["게이밍"]:["사무용","학업용"],key:`${c[0]} · ${s[3]}g · ${p[0].toLocaleString()}Hz`,
     sp:{무게:`${s[3]}g`,센서:`광학 ${p[1]}`,폴링레이트:`${p[0].toLocaleString()}Hz`,연결:c[2]?"2.4GHz, 블루투스":"유선",모양:s[1]}});
@@ -141,31 +144,42 @@ const store={
   count(){return store.cart().reduce((a,x)=>a+x.qty,0)}
 };
 
-/* ---------- 판매처 (가상 데이터, 상품마다 고정) ---------- */
-const SELLERS=["컴피아몰","하이텍스토어","PC플러스","디지털파크","오늘배송몰","메가컴","스마트일렉","테크마트","한빛컴퓨터","굿바이트","에이스디지털","빠른컴"];
+/* ---------- 판매처 (가격·배송·구매자 수는 예시 값, 상품마다 고정) ---------- */
+const MARKETS=[{name:"쿠팡",logo:"coupang",kind:"market",fast:1,pop:1.6},{name:"11번가",logo:"11st",kind:"market",cheap:1,pop:1.1},{name:"네이버 플러스스토어",logo:"naver",kind:"market",pop:1.5}];
+const OFFICIAL={LG:{name:"LG전자 공식몰",logo:"lg"},"삼성":{name:"삼성전자 공식몰",logo:"samsung"},BenQ:{name:"BenQ 공식스토어",logo:"benq"},ASUS:{name:"ASUS 공식스토어",logo:"asus"},"한성":{name:"한성컴퓨터 공식몰",logo:"hansung"},"로지텍":{name:"로지텍 공식스토어",logo:"logitech"}};
+const SHOPS=["컴피아몰","하이텍스토어","PC플러스","디지털파크","메가컴","테크마트","굿바이트","에이스디지털"];
 function rng(seed){let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
 const cache={};
 function sellers(p){
   if(cache[p.id])return cache[p.id];
   const r=rng(p.id),base=Math.round(p.price*10000/100)*100;
-  const n=6+Math.floor(r()*3);const names=SELLERS.slice().sort(()=>r()-.5).slice(0,n);
-  let L=names.map((name,i)=>{
-    const price=Math.round(base*(0.97+r()*0.11)/10)*10;
-    const fee=r()<0.68?0:(r()<0.5?2500:3000);
-    const days=name==="오늘배송몰"||name==="빠른컴"?Math.floor(r()*2):1+Math.floor(r()*4);
-    const buyers=Math.round(Math.pow(r(),2.2)*3800+15);
-    const rating=Math.round((4.1+r()*0.85)*10)/10;
-    return {sid:"s"+i,name,price,fee,total:price+fee,days,buyers,rating,reviews:Math.round(buyers*(0.18+r()*0.25))};
+  const list=MARKETS.map(m=>({...m}));
+  if(p.brand&&OFFICIAL[p.brand])list.push({...OFFICIAL[p.brand],kind:"official",trust:1});
+  const fill=SHOPS.slice().sort(()=>r()-.5).slice(0,(6+Math.floor(r()*3))-list.length);
+  fill.forEach(n=>list.push({name:n,kind:"shop"}));
+  let L=list.map((m,i)=>{
+    let price=base*(0.975+r()*0.1);if(m.cheap)price*=0.985;if(m.kind==="official")price*=1.02;if(m.kind==="shop")price*=0.99;
+    price=Math.round(price/10)*10;
+    const fee=m.kind==="market"&&m.fast?0:m.kind==="official"?0:(r()<0.6?0:(r()<0.5?2500:3000));
+    const days=m.fast?(r()<0.6?0:1):m.kind==="official"?2+Math.floor(r()*2):1+Math.floor(r()*4);
+    let buyers=Math.round(Math.pow(r(),2)*2600*(m.pop||0.6)+20);if(m.kind==="official")buyers=Math.round(buyers*0.8+300);
+    const rating=Math.round(Math.min(4.95,(4.1+r()*0.8+(m.kind==="official"?0.15:0)))*10)/10;
+    return {sid:"s"+i,name:m.name,logo:m.logo||null,kind:m.kind,price,fee,total:price+fee,days,buyers,rating,reviews:Math.round(buyers*(0.18+r()*0.25))};
   });
   L.sort((a,b)=>a.total-b.total||a.days-b.days);
-  // 세 기준의 1위가 서로 다르도록 살짝 조정 (프로토타입 데모용)
   const low=L[0];
   const fastF=()=>L.reduce((a,b)=>b.days<a.days||(b.days===a.days&&b.total<a.total)?b:a);
   if(fastF()===low){low.days=Math.max(low.days,3);if(L[1].days>=low.days)L[1].days=Math.max(0,low.days-2)}
   const trustF=()=>L.reduce((a,b)=>trustScore(b)>trustScore(a)?b:a);
   if(trustF()===low){low.buyers=Math.round(low.buyers*0.25)+12;low.reviews=Math.round(low.buyers*0.2)}
   if(trustF()===fastF()){const t=L.filter(x=>x!==low&&x!==fastF()).sort((a,b)=>b.buyers-a.buyers)[0];if(t){t.buyers=fastF().buyers+420;t.rating=Math.max(t.rating,4.7);t.reviews=Math.round(t.buyers*0.34)}}
+  if(trustF()===fastF()){const f=fastF();f.buyers=Math.round(f.buyers*0.3)+40;f.rating=Math.min(f.rating,4.4);f.reviews=Math.round(f.buyers*0.2)}
   return cache[p.id]=L;
+}
+function sellerMark(s,size){
+  size=size||"m";
+  if(s.logo)return `<span class="smark ${size}"><img src="media/logos/${s.logo}.png" alt="${s.name}"></span>`;
+  return `<span class="smark ${size} txt">${s.name.slice(0,2)}</span>`;
 }
 function trustScore(s){return Math.log10(s.buyers+1)*1.0+(s.rating-4)*1.6+Math.log10(s.reviews+1)*0.35}
 function picks(p){
@@ -225,5 +239,5 @@ function aiSummary(items){
 }
 
 function josa(w,a,b){const c=w.charCodeAt(w.length-1);const has=c>=0xac00&&c<=0xd7a3&&(c-0xac00)%28>0;return w+(has?a:b)}
-window.DNW={josa,P,byId,icon,thumb,store,sellers,picks,trustScore,arrive,won,catName,aiSummary,itemLine};
+window.DNW={sellerMark,josa,P,byId,icon,thumb,store,sellers,picks,trustScore,arrive,won,catName,aiSummary,itemLine};
 })();

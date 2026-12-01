@@ -116,7 +116,7 @@ function headline(){
 function tile(kind,s,label,num,why){
   return `<div class="tile t-${kind} ${s===K.best?"best":""}">
     <div class="tl"><span>${label}</span>${s===K.best?`<span class="badge b-best">AI 추천</span>`:""}</div>
-    <div class="nm">${s.name}</div><div class="num">${num}</div><div class="why">${why}</div>
+    <div class="nm sname">${D.sellerMark(s,"s")}${s.name}</div><div class="num">${num}</div><div class="why">${why}</div>
     <button data-add="${s.sid}">이 판매처로 담기</button></div>`;
 }
 const realLow=L.reduce((a,b)=>b.price<a.price?b:a);
@@ -156,8 +156,8 @@ $("main").innerHTML=`
 <table class="sel">
   <thead><tr><th>판매처</th><th>판매가</th><th>배송일</th><th>구매자 수</th><th></th></tr></thead>
   <tbody>${L.map((s,i)=>`<tr class="${i===0?"first":""}">
-    <td class="c-sn sn"><b>${s.name}</b><small>${star} ${s.rating} <span>(리뷰 ${won(s.reviews)})</span></small>
-      <div class="tags">${s===K.best?`<span class="badge b-best">AI 추천</span>`:""}${s===K.fast?`<span class="badge b-fast">가장 빠름</span>`:""}${s===K.trust?`<span class="badge b-trust">신뢰도 1위</span>`:""}</div></td>
+    <td class="c-sn sn"><div class="sname">${D.sellerMark(s)}<div><b>${s.name}</b><small>${star} ${s.rating} <span>(리뷰 ${won(s.reviews)})</span>${s.kind==="official"?` · <span style="color:var(--ink2);font-weight:700">공식</span>`:""}</small>
+      <div class="tags">${s===K.best?`<span class="badge b-best">AI 추천</span>`:""}${s===K.fast?`<span class="badge b-fast">가장 빠름</span>`:""}${s===K.trust?`<span class="badge b-trust">신뢰도 1위</span>`:""}</div></div></div></td>
     <td class="pr num">${s===K.low?`<span class="hl low">${won(s.total)}원</span>`:`<b>${won(s.total)}원</b>`}<small>${s.fee?`판매가 ${won(s.price)} + 배송비 ${won(s.fee)}`:"무료배송"}</small></td>
     <td class="num">${s.days===K.fast.days?`<span class="hl fast">${D.arrive(s.days,true)}</span>`:D.arrive(s.days,true)}</td>
     <td class="num">${s===K.most?`<span class="hl most">${won(s.buyers)}명</span>`:won(s.buyers)+"명"}</td>
