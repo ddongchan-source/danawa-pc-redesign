@@ -563,8 +563,8 @@ function paneHTML(i){
 }
 function chrome(){
   const S=CFG.steps,n=Object.keys(sel).length;
-  $("prog").style.width=(cur<0?100:Math.max(n,cur)/S.length*100)+"%";
-  $("cnt").innerHTML=cur<0?`<b>${S.length}</b> / ${S.length}`:`<b>${cur+1}</b> / ${S.length}`;
+  $("prog").style.width=(n/S.length*100)+"%";            // 실제로 고른 항목만 채워요
+  $("cnt").innerHTML=`<b>${n}</b> / ${S.length} 선택`;
   $("pback").hidden=cur===0;
   $("go").disabled=n<S.length;
   $("go").textContent=n<S.length?`${S.length-n}개 더 골라주세요`:"조건에 맞는 제품 보기";
