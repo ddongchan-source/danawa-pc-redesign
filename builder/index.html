@@ -179,6 +179,7 @@ a{color:inherit}
     <img src="media/danawa-logo.png" alt="danawa">
     <h2 id="btitle">구성하기</h2>
     <button class="ghost" id="again">다시 조립하기</button>
+    <a class="ib" href="cart.html" aria-label="장바구니" style="position:relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 4h2l2.2 11h10.6L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg></a>
   </div>
   <div class="body">
     <div class="stagewrap">
@@ -309,7 +310,7 @@ pc:{name:"조립 PC",obj:"조립 PC를",ar:1500/1080,dir:"pc",base:590000,
    {t:"넓고 시원하게",term:"빅타워 · 강화유리",d:"그래픽카드가 커도 여유 있어요",p:90000,short:"빅타워"}]}],
  guide(s,o,total){const g={cat:"pc",use:o.cpu.use,budget:budget(total/1e4,["0-100","100-200","200-300","300-9999"])};
   if(o.gpu.p>0){g.res=o.gpu.res;g.hz=o.gpu.hz;if(g.use==="office")g.use="game"}
-  if(g.use==="game")g.games=["pubg","lol"];
+  if(g.use==="game")g.games=["lol","valo"];
   if(g.use!=="game"&&o.gpu.p===0){delete g.res;delete g.hz}
   return g}},
 
