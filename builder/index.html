@@ -65,11 +65,14 @@ a{color:inherit}
 .done .stage video{opacity:0}
 .veil{position:absolute;inset:0;background:rgba(255,255,255,.66);opacity:0;transition:opacity .25s;pointer-events:none}
 .stage.focus .veil{opacity:1}
+.stage.sel:not(.focus) .veil{opacity:.5}
 .parts{position:absolute;inset:0;pointer-events:none;display:none}
 .done .parts{display:block}
 .part{position:absolute;opacity:0;transition:transform .28s cubic-bezier(.2,.8,.2,1.2),opacity .22s,filter .22s;transform-origin:center;will-change:transform}
 .part img{display:block;width:100%;height:100%}
-.part.act{opacity:1;filter:drop-shadow(0 0 3px rgba(103,202,27,.95)) drop-shadow(0 0 12px rgba(103,202,27,.55))}
+.part.act{opacity:1;filter:drop-shadow(0 0 1.5px #b6ff6a) drop-shadow(0 0 2px #7ee32b) drop-shadow(0 0 10px rgba(118,230,40,.95)) drop-shadow(0 0 26px rgba(103,202,27,.75));animation:actPulse 1.6s ease-in-out infinite}
+@keyframes actPulse{50%{filter:drop-shadow(0 0 1.5px #c8ff85) drop-shadow(0 0 3px #8cf038) drop-shadow(0 0 16px rgba(130,240,50,1)) drop-shadow(0 0 36px rgba(103,202,27,.85))}}
+.cta.partial{background:var(--ink)}
 .stage.focus .part.act{opacity:0}
 .stage.focus .part.hov{opacity:1;transform:scale(1.06);filter:drop-shadow(0 12px 22px rgba(20,40,10,.22))}
 .stage.hand{cursor:pointer}
@@ -281,7 +284,7 @@ laptop:{name:"노트북",obj:"노트북을",ar:1170/1080,dir:"laptop",base:89000
   {id:"cover",q:"어떤 색이 좋으세요?",why:"",o:[
    {t:"지문이 덜 보이는 차분한 색",term:"스페이스 그레이",d:"",p:0,short:"스페이스 그레이"},
    {t:"밝고 가벼워 보이는 색",term:"실버",d:"",p:0,short:"실버"}]}],
- guide(s,o,total){const b=o.board,d=o.display;const g={cat:"laptop",use:b.use,lsize:d.ls,res:d.res,hz:d.hz,budget:budget(total/1e4,["0-100","100-200","200-300","300-9999"])};if(b.use==="game")g.games=["lol","valo"];return g}},
+ guide(s,o,total){const b=o.board||{},d=o.display||{};const g={cat:"laptop",use:b.use,lsize:d.ls,res:d.res,hz:d.hz,budget:budget(total/1e4,["0-100","100-200","200-300","300-9999"])};if(b.use==="game")g.games=["lol","valo"];return g}},
 
 pc:{name:"조립 PC",obj:"조립 PC를",ar:1500/1080,dir:"pc",base:590000,
  parts:[
@@ -329,10 +332,9 @@ pc:{name:"조립 PC",obj:"조립 PC를",ar:1500/1080,dir:"pc",base:590000,
    {t:"무난한 블랙",term:"미들타워",d:"",p:0,short:"블랙"},
    {t:"깔끔한 화이트",term:"미들타워",d:"",p:10000,short:"화이트"},
    {t:"넓고 시원하게",term:"빅타워 · 강화유리",d:"그래픽카드가 커도 여유 있어요",p:90000,short:"빅타워"}]}],
- guide(s,o,total){const g={cat:"pc",use:o.cpu.use,budget:budget(total/1e4,["0-100","100-200","200-300","300-9999"])};
-  if(o.gpu.p>0){g.res=o.gpu.res;g.hz=o.gpu.hz;if(g.use==="office")g.use="game"}
+ guide(s,o,total){const c=o.cpu||{},gp=o.gpu;const g={cat:"pc",use:c.use,budget:budget(total/1e4,["0-100","100-200","200-300","300-9999"])};
+  if(gp&&gp.p>0){g.res=gp.res;g.hz=gp.hz;if(!g.use||g.use==="office")g.use="game"}
   if(g.use==="game")g.games=["lol","valo"];
-  if(g.use!=="game"&&o.gpu.p===0){delete g.res;delete g.hz}
   return g}},
 
 monitor:{name:"모니터",obj:"모니터를",ar:1600/1080,dir:"mon",base:150000,
@@ -372,7 +374,7 @@ monitor:{name:"모니터",obj:"모니터를",ar:1600/1080,dir:"mon",base:150000,
   {id:"stand",q:"높이와 각도를 조절해야 하나요?",why:"눈높이에 맞추면 목과 어깨가 편해요. <b>피벗</b>은 화면을 세로로 돌리는 기능이에요.",o:[
    {t:"앞뒤 기울기만",term:"틸트",d:"",p:0,short:"틸트"},
    {t:"높이·회전·세로까지",term:"높낮이 · 피벗",d:"코딩이나 긴 문서를 세로로 볼 수 있어요",p:30000,short:"높낮이·피벗"}]}],
- guide(s,o,total){const g={cat:"monitor",size:o.bezel.size,res:o.panel.res,hz:o.panel.hz,panel:o.backlight.panel==="VA"?"":o.backlight.panel,sync:o.board.sync,use:o.panel.hz>=165||o.board.sync?"game":(o.panel.res==="4K"?"video":"office"),budget:budget(total/1e4,["0-30","30-60","60-9999"])};if(!g.panel)delete g.panel;if(!g.sync)delete g.sync;return g}},
+ guide(s,o,total){const z=o.bezel||{},pn=o.panel||{},bl=o.backlight||{},bd=o.board||{};const g={cat:"monitor",size:z.size,res:pn.res,hz:pn.hz,panel:bl.panel==="VA"?"":bl.panel,sync:bd.sync,budget:budget(total/1e4,["0-30","30-60","60-9999"])};if(pn.hz||bd.sync!==undefined)g.use=pn.hz>=165||bd.sync?"game":(pn.res==="4K"?"video":"office");return g}},
 
 keyboard:{name:"키보드",obj:"키보드를",ar:1580/1080,dir:"kb",base:49000,back:"periph",
  parts:[
@@ -406,7 +408,7 @@ keyboard:{name:"키보드",obj:"키보드를",ar:1580/1080,dir:"kb",base:49000,b
    {t:"숫자 키패드 없이 넓게",term:"텐키리스 87키",d:"게임할 때 마우스 움직일 공간이 넉넉해요",p:0,short:"텐키리스"},
    {t:"숫자 입력이 많아요",term:"풀배열 104키",d:"엑셀·회계 작업에 편해요",p:20000,short:"풀배열"},
    {t:"작고 귀엽게",term:"75% 콤팩트",d:"방향키는 남기고 크기는 줄였어요",p:10000,short:"75%"}]}],
- guide(s,o,total){const game=!!(o.switches.game||o.pcb.game);const g={cat:"periph",sub:"keyboard",use:game?"game":"office",budget:budget(total/1e4,["0-5","5-15","15-9999"])};if(o.pcb.wl)g.wl=1;if(o.pcb.poll>1000)g.poll=o.pcb.poll;return g}},
+ guide(s,o,total){const sw=o.switches||{},pc=o.pcb||{};const g={cat:"periph",sub:"keyboard",budget:budget(total/1e4,["0-5","5-15","15-9999"])};if(o.switches||o.pcb)g.use=(sw.game||pc.game)?"game":"office";if(pc.wl)g.wl=1;if(pc.poll>1000)g.poll=pc.poll;return g}},
 
 mouse:{name:"마우스",obj:"마우스를",ar:1100/1080,dir:"mouse",base:29000,back:"periph",
  parts:[
@@ -440,7 +442,7 @@ mouse:{name:"마우스",obj:"마우스를",ar:1100/1080,dir:"mouse",base:29000,b
   {id:"base",q:"마우스가 얼마나 부드럽게 미끄러져야 하나요?",why:"<b>피트</b>는 마우스 바닥의 미끄럼 패드예요.",o:[
    {t:"기본 피트",term:"기본",d:"",p:0,short:"기본"},
    {t:"얼음 위처럼 부드럽게",term:"PTFE 피트",d:"마우스패드 위에서 힘을 덜 들여도 돼요",p:8000,short:"PTFE"}]}],
- guide(s,o,total){const game=!!(o.shell.game||o.pcb.game);const g={cat:"periph",sub:"mouse",use:game?"game":"office",budget:budget(total/1e4,["0-5","5-15","15-9999"])};if(o.battery.wl)g.wl=1;if(o.pcb.poll>125)g.poll=o.pcb.poll;return g}}
+ guide(s,o,total){const sh=o.shell||{},pc=o.pcb||{},bt=o.battery||{};const g={cat:"periph",sub:"mouse",budget:budget(total/1e4,["0-5","5-15","15-9999"])};if(o.shell||o.pcb)g.use=(sh.game||pc.game)?"game":"office";if(bt.wl)g.wl=1;if(pc.poll>125)g.poll=pc.poll;return g}}
 };
 
 /* ========================================================= */
@@ -498,6 +500,7 @@ function hitTest(px,py){
 }
 function paintStage(){
   stage.classList.toggle("focus",!!hover);
+  stage.classList.toggle("sel",exploded&&!!open);
   document.querySelectorAll(".part").forEach(el=>{
     const id=el.dataset.id;
     el.classList.toggle("hov",id===hover);
@@ -566,8 +569,9 @@ function chrome(){
   $("prog").style.width=(n/S.length*100)+"%";            // 실제로 고른 항목만 채워요
   $("cnt").innerHTML=`<b>${n}</b> / ${S.length} 선택`;
   $("pback").hidden=cur===0;
-  $("go").disabled=n<S.length;
-  $("go").textContent=n<S.length?`${S.length-n}개 더 골라주세요`:"조건에 맞는 제품 보기";
+  $("go").disabled=false;
+  $("go").textContent=n===S.length?"조건에 맞는 제품 보기":n===0?"조건 없이 제품 둘러보기":`지금까지 고른 ${n}개 조건으로 찾아보기`;
+  $("go").classList.toggle("partial",n<S.length);
   open=cur<0?null:S[cur].id;
   paintStage();
 }
@@ -634,8 +638,11 @@ function setTotal(nt){
 
 /* ---------- 제품 탐색으로 ---------- */
 $("go").addEventListener("click",()=>{
-  const o=Object.fromEntries(CFG.steps.map(s=>[s.id,s.o[sel[s.id]]]));
+  const o=Object.fromEntries(CFG.steps.filter(s=>sel[s.id]!=null).map(s=>[s.id,s.o[sel[s.id]]]));
   const g=CFG.guide(sel,o,total);
+  const complete=CFG.steps.every(s=>sel[s.id]!=null);
+  if(complete){g.complete=1;g.total=total}else delete g.budget;   // 다 고르지 않았으면 예산은 빼고 고른 조건만
+  Object.keys(g).forEach(k=>{if(g[k]===undefined||g[k]===""||g[k]===null)delete g[k]});
   g.from=K;
   location.href="explore.html?from=builder&g="+encodeURIComponent(JSON.stringify(g));
 });

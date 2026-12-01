@@ -12,7 +12,7 @@
 --bg:#ffffff;--ink:#191f28;--sub:#4e5968;--mute:#8b95a1;
 --line:#e5e8eb;--field:#f2f4f6;--card:#ffffff;
 --blue:#4aa812;--blue2:#eef8e5;--blueInk:#367f0a;--lime:#67ca1b;
---ok:#0f9d6b;--warn:#f04452;
+--ok:#3f9a0e;--warn:#f04452;
 --ic1:#2b3440;--ic2:#d1d6db;--ic3:#67ca1b;--ic4:#c4ec9f}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -65,6 +65,8 @@ body.cmp .cmpmsg{display:block}
 .thumb svg{width:72%;height:72%}
 .thumb{overflow:hidden}
 .card{cursor:pointer}
+.card.topcard{box-shadow:0 0 0 3px var(--lime),0 10px 30px rgba(103,202,27,.28);border-color:transparent}
+.card.topcard .reason::before{content:"내가 고른 조합과 가장 가까워요 · ";font-weight:800}
 .more2{grid-column:1/-1;margin:8px auto 0;border:1px solid var(--line);background:#fff;border-radius:14px;height:52px;padding:0 28px;font-weight:700;color:var(--ink);cursor:pointer}
 .more2:hover{border-color:var(--lime);color:var(--blueInk)}.more2 span{color:var(--mute);font-weight:500;margin-left:6px}
 .cartbtn{position:relative;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--ink);flex:none}
@@ -305,6 +307,12 @@ function filtered(){
   if(S.sort==="rec"){
     L.sort((x,y)=>sc(x)-sc(y)||(a&&sc(x)===0?(x.price-y.price):0));
   }else L.sort((x,y)=>by[S.sort](x,y));
+  // 모든 조합을 고르고 왔으면: 내 구성 금액과 가장 가까운 조건 충족 상품을 1순위로
+  S.top=null;
+  if(a&&a.complete&&a.total){
+    const ok=L.filter(p=>sc(p)===0);
+    if(ok.length){const t=a.total/10000;S.top=ok.reduce((m,p)=>Math.abs(p.price-t)<Math.abs(m.price-t)?p:m);L=[S.top].concat(L.filter(p=>p!==S.top))}
+  }
   return L;
 }
 function renderTabs(){
@@ -320,12 +328,13 @@ function renderGrid(){
     const j=judge(p,a);
     let badge="",reason="";
     if(j){
-      if(j.ok&&!bestDone&&S.sort==="rec"){badge=`<span class="badge best">가장 잘 맞아요</span>`;bestDone=true}
+      if(S.top===p){badge=`<span class="badge best">내 조합 추천 1위</span>`;bestDone=true}
+      else if(j.ok&&!bestDone&&S.sort==="rec"&&!S.top){badge=`<span class="badge best">가장 잘 맞아요</span>`;bestDone=true}
       else if(j.ok)badge=`<span class="badge ok">조건 충족</span>`;
       reason=j.ok?`<div class="reason">${j.why}</div>`:`<div class="reason no">${j.bad}</div>`;
     }
     const pi=S.cmp.picks.indexOf(p.id);
-    return `<article class="card" tabindex="0" data-id="${p.id}">
+    return `<article class="card ${S.top===p?"topcard":""}" tabindex="0" data-id="${p.id}">
       <div class="thumb">${thumb(p)}</div>${badge}<span class="pick">${pi>=0?pi+1:""}</span>
       <div class="cname">${p.name}</div>
       <div class="ckey">${p.key}</div>${reason}
